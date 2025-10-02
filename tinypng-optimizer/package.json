@@ -1,0 +1,79 @@
+{
+  "name": "tinypng-optimizer",
+  "displayName": "TinyPNG Optimizer",
+  "version": "1.0.0",
+  "description": "Optimize selected PNG images in your workspace using TinyPNG.",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:tinypng.optimizeSelection",
+    "onCommand:tinypng.setApiKey"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tinypng.optimizeSelection",
+        "title": "Optimize with TinyPNG",
+        "category": "TinyPNG"
+      },
+      {
+        "command": "tinypng.setApiKey",
+        "title": "Set TinyPNG API Key",
+        "category": "TinyPNG"
+      }
+    ],
+    "configuration": {
+      "title": "TinyPNG",
+      "properties": {
+        "tinypng.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Optional. TinyPNG API key. If provided, used as fallback to Secret Storage.",
+          "scope": "application"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "tinypng.optimizeSelection",
+          "group": "navigation@9",
+          "when": "resourceExtname == .png"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tinypng.optimizeSelection",
+          "group": "navigation@9",
+          "when": "resourceExtname == .png"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "npm run compile"
+  },
+  "keywords": [
+    "tinypng",
+    "png",
+    "image",
+    "optimize"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "tinify": "^1.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4"
+  }
+}
