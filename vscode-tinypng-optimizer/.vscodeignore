@@ -1,0 +1,12 @@
+.git/**
+.github/**
+**/*.map
+**/*.ts
+node_modules/**
+!node_modules/tinify/**
+out/test/**
+.eslintrc*
+tsconfig.json
+**/*.test.*
+**/*.spec.*
+README.md
