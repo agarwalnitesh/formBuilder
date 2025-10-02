@@ -1,0 +1,101 @@
+{
+  "name": "vscode-tinypng-optimizer",
+  "displayName": "TinyPNG Optimizer",
+  "description": "Optimize selected PNG images using TinyPNG from VS Code",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.83.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tinypngOptimizer.optimizeSelected",
+    "onCommand:tinypngOptimizer.setApiKey",
+    "onCommand:tinypngOptimizer.clearApiKey"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tinypngOptimizer.optimizeSelected",
+        "title": "TinyPNG: Optimize Selected PNGs"
+      },
+      {
+        "command": "tinypngOptimizer.setApiKey",
+        "title": "TinyPNG: Set API Key"
+      },
+      {
+        "command": "tinypngOptimizer.clearApiKey",
+        "title": "TinyPNG: Clear Stored API Key"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "tinypngOptimizer.optimizeSelected",
+          "group": "navigation@3",
+          "when": "resourceExtname == .png"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "tinypngOptimizer.optimizeSelected",
+          "when": "resourceExtname == .png",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tinypngOptimizer.optimizeSelected"
+        },
+        {
+          "command": "tinypngOptimizer.setApiKey"
+        },
+        {
+          "command": "tinypngOptimizer.clearApiKey"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TinyPNG Optimizer",
+      "properties": {
+        "tinypngOptimizer.concurrency": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Number of images to optimize concurrently."
+        },
+        "tinypngOptimizer.onlyIfSmaller": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only overwrite file if optimized image is smaller."
+        },
+        "tinypngOptimizer.includeSubdirectories": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a folder is selected, recurse into subdirectories."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "lint": "echo \"No linter configured\"",
+    "test": "echo \"No tests yet\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "typescript": "^5.4.5",
+    "@types/vscode": "^1.83.0"
+  },
+  "dependencies": {
+    "p-limit": "^5.0.0",
+    "tinify": "^1.7.1"
+  }
+}
